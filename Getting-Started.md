@@ -1,6 +1,3 @@
-**Getting started**
---------------------
-
 It is so easy to use this module, you need:
 - MongoDB Database URL
 - Schema of the MongoDB collections (if you already have a MongoDB database created)

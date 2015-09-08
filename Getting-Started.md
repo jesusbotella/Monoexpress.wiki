@@ -1,6 +1,6 @@
 It is so easy to use this module, you need:
 - MongoDB Database URL
-- Schema of the MongoDB collections (if you already have a MongoDB database created)
+- Schema of the MongoDB collections (if you already have collections in your MongoDB database)
 
 If you don't have collections in your database yet, MongoDB will create them the first time you add a new document, but you need to know which fields you want to put in there.
 
@@ -8,16 +8,16 @@ Let's start!
 
 The first thing you need to do is to install the module and import it inside javascript code.
 
-    npm install simple-api
+    npm install monoexpress
     
-    var API = require('simple-api');
+    var API = require('monoexpress');
 
 Then, you are a few lines away from your brand new API. 
 The next thing is to configure the MongoDB URL. There is a function called 'setMongoDBURL' to do that.
 
     API.setMongoDBURL('YOUR_MONGO_URL');
 
-Mongoose requires a schema to build a model, which is the representation of your collection fields in MongoDB. Let's setup one with two fields.
+Mongoose requires a schema to build the model, which is the representation of your collection fields in MongoDB. Let's setup one with two fields in it.
 
     var userModel = {
       name: String,
@@ -30,7 +30,7 @@ Next, we need to call registerEndpoint method to configure the API routes, which
 
     API.registerEndpoints('users', userModel);
     
-You can pass an authentication function, like the ones you use in Express, as final parameter to the method above enabling user controlled access.
+You can pass an authentication function like the ones you use in Express as final parameter to the method above, enabling user access control.
 
 Finally, the last thing is to invoke listen method to make the server available online!
 
@@ -39,7 +39,7 @@ Finally, the last thing is to invoke listen method to make the server available 
 **Code**
 --------------------
 
-    var API = require('simple-api');
+    var API = require('monoexpress');
 
     API.setMongoDBURL('YOUR_MONGO_URL');
 
